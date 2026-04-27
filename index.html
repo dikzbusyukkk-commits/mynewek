@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                #2a0000 0%, 
+                #4a0000 25%, 
+                #8b0000 50%, 
+                #c40000 75%, 
+                #2a0000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(20, 0, 0, 0.85);
+            padding: 50px 40px;
+            border-radius: 16px;
+            width: 380px;
+            border: 2px solid #ff3333;
+            box-shadow: 0 0 40px rgba(255, 51, 51, 0.4);
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #ff4d4d;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #ff0000;
+        }
+
+        .subtitle {
+            color: #ff9999;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: #ff9999;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #660000;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 12px rgba(255, 77, 77, 0.5);
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(to right, #ff3333, #ff6666);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(to right, #ff6666, #ff3333);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 51, 51, 0.4);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            color: #aa4444;
+            font-size: 0.85rem;
+        }
+
+        .glow {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.25) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div class="login-container">
+        <h1 class="logo">SHADOW DARK</h1>
+        <p class="subtitle">ACCESS SYSTEM</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="button" onclick="checkLogin()" class="login-btn">
+                LOGIN
+            </button>
+        </form>
+
+        <div class="footer-text">
+            Shadow Dark • Created
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Contoh username dan password sederhana (bisa kamu ubah)
+            if (username === "shadow" && password === "dark123") {
+                alert("✅ Login Berhasil! Selamat datang.");
+                // Bisa redirect ke halaman lain:
+                window.location.href = "dashboard.html";
+            } 
+            else if (username === "" || password === "") {
+                alert("❌ Username dan Password tidak boleh kosong!");
+            }
+            else {
+                alert("❌ Username atau Password salah!");
+            }
+        }
+    </script>
+
+</body>
+</html>
